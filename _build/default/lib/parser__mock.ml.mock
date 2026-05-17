@@ -1,0 +1,1326 @@
+
+type token = 
+  | UPPER_ID of 
+# 27 "lib/parser.mly"
+       (string)
+# 7 "lib/parser__mock.ml.mock"
+
+  | TILDE
+  | STAR
+  | RBRACK
+  | QUBIT_TAG
+  | PUBLIC
+  | PRIVATE
+  | PLUS
+  | NUMBER of 
+# 29 "lib/parser.mly"
+       (int)
+# 19 "lib/parser__mock.ml.mock"
+
+  | MINUS
+  | MEASURE
+  | MAP
+  | LT
+  | LOWER_ID of 
+# 28 "lib/parser.mly"
+       (string)
+# 28 "lib/parser__mock.ml.mock"
+
+  | LBRACK
+  | HALT
+  | GT
+  | GATE_ID of 
+# 26 "lib/parser.mly"
+       (string)
+# 36 "lib/parser__mock.ml.mock"
+
+  | EXECUTE
+  | EOF
+  | END
+  | DOLLAR
+  | DEF
+  | DEALLOCATE
+  | CONTROLLED
+  | COLON
+  | BODY
+  | BIT_TAG
+  | AMP
+  | ALLOCATE
+  | ADJOINT
+
+# 1 "lib/parser.mly"
+  
+open Ast
+
+let make_reg name width bits loc =
+  {
+    reg_name = name;
+    reg_width = width;
+    bit_type = bits;
+    reg_location = loc;
+  }
+
+# 64 "lib/parser__mock.ml.mock"
+
+let menhir_begin_marker =
+  0
+
+and (xv_step_clause, xv_signed_int, xv_signature, xv_rl_term, xv_reg_decl, xv_public_section, xv_program, xv_private_section, xv_position_slice, xv_position, xv_pos_expr, xv_nonempty_list_rl_term_, xv_nonempty_list_named_ref_, xv_named_ref, xv_measure_stmt, xv_list_reg_decl_, xv_list_named_ref_, xv_list_frag_stmt_, xv_list_frag_, xv_list_exec_stmt_, xv_list_bare_ref_, xv_int_slice, xv_gate_stmt, xv_gate_app, xv_frag_stmt_desc, xv_frag_stmt, xv_frag_call, xv_frag, xv_execute_block, xv_exec_stmt, xv_bare_ref) =
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 230 "<standard.mly>"
+         xs
+# 73 "lib/parser__mock.ml.mock"
+   : 'tv_nonempty_list_rl_term_) (_startpos_xs_ : Lexing.position) (_endpos_xs_ : Lexing.position) (_startofs_xs_ : int) (_endofs_xs_ : int) (_loc_xs_ : Lexing.position * Lexing.position) (
+# 230 "<standard.mly>"
+  x
+# 77 "lib/parser__mock.ml.mock"
+   : 'tv_rl_term) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : ('tv_nonempty_list_rl_term_) ->
+    
+# 231 "<standard.mly>"
+    ( x :: xs )
+# 82 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 227 "<standard.mly>"
+  x
+# 87 "lib/parser__mock.ml.mock"
+   : 'tv_rl_term) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : ('tv_nonempty_list_rl_term_) ->
+    
+# 228 "<standard.mly>"
+    ( [ x ] )
+# 92 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 230 "<standard.mly>"
+         xs
+# 97 "lib/parser__mock.ml.mock"
+   : 'tv_nonempty_list_named_ref_) (_startpos_xs_ : Lexing.position) (_endpos_xs_ : Lexing.position) (_startofs_xs_ : int) (_endofs_xs_ : int) (_loc_xs_ : Lexing.position * Lexing.position) (
+# 230 "<standard.mly>"
+  x
+# 101 "lib/parser__mock.ml.mock"
+   : 'tv_named_ref) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : ('tv_nonempty_list_named_ref_) ->
+    
+# 231 "<standard.mly>"
+    ( x :: xs )
+# 106 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 227 "<standard.mly>"
+  x
+# 111 "lib/parser__mock.ml.mock"
+   : 'tv_named_ref) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : ('tv_nonempty_list_named_ref_) ->
+    
+# 228 "<standard.mly>"
+    ( [ x ] )
+# 116 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 218 "<standard.mly>"
+         xs
+# 121 "lib/parser__mock.ml.mock"
+   : 'tv_list_reg_decl_) (_startpos_xs_ : Lexing.position) (_endpos_xs_ : Lexing.position) (_startofs_xs_ : int) (_endofs_xs_ : int) (_loc_xs_ : Lexing.position * Lexing.position) (
+# 218 "<standard.mly>"
+  x
+# 125 "lib/parser__mock.ml.mock"
+   : 'tv_reg_decl) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : ('tv_list_reg_decl_) ->
+    
+# 219 "<standard.mly>"
+    ( x :: xs )
+# 130 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : ('tv_list_reg_decl_) ->
+    
+# 216 "<standard.mly>"
+    ( [] )
+# 136 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 218 "<standard.mly>"
+         xs
+# 141 "lib/parser__mock.ml.mock"
+   : 'tv_list_named_ref_) (_startpos_xs_ : Lexing.position) (_endpos_xs_ : Lexing.position) (_startofs_xs_ : int) (_endofs_xs_ : int) (_loc_xs_ : Lexing.position * Lexing.position) (
+# 218 "<standard.mly>"
+  x
+# 145 "lib/parser__mock.ml.mock"
+   : 'tv_named_ref) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : ('tv_list_named_ref_) ->
+    
+# 219 "<standard.mly>"
+    ( x :: xs )
+# 150 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : ('tv_list_named_ref_) ->
+    
+# 216 "<standard.mly>"
+    ( [] )
+# 156 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 218 "<standard.mly>"
+         xs
+# 161 "lib/parser__mock.ml.mock"
+   : 'tv_list_frag_stmt_) (_startpos_xs_ : Lexing.position) (_endpos_xs_ : Lexing.position) (_startofs_xs_ : int) (_endofs_xs_ : int) (_loc_xs_ : Lexing.position * Lexing.position) (
+# 218 "<standard.mly>"
+  x
+# 165 "lib/parser__mock.ml.mock"
+   : 'tv_frag_stmt) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : ('tv_list_frag_stmt_) ->
+    
+# 219 "<standard.mly>"
+    ( x :: xs )
+# 170 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : ('tv_list_frag_stmt_) ->
+    
+# 216 "<standard.mly>"
+    ( [] )
+# 176 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 218 "<standard.mly>"
+         xs
+# 181 "lib/parser__mock.ml.mock"
+   : 'tv_list_frag_) (_startpos_xs_ : Lexing.position) (_endpos_xs_ : Lexing.position) (_startofs_xs_ : int) (_endofs_xs_ : int) (_loc_xs_ : Lexing.position * Lexing.position) (
+# 218 "<standard.mly>"
+  x
+# 185 "lib/parser__mock.ml.mock"
+   : 'tv_frag) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : ('tv_list_frag_) ->
+    
+# 219 "<standard.mly>"
+    ( x :: xs )
+# 190 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : ('tv_list_frag_) ->
+    
+# 216 "<standard.mly>"
+    ( [] )
+# 196 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 218 "<standard.mly>"
+         xs
+# 201 "lib/parser__mock.ml.mock"
+   : 'tv_list_exec_stmt_) (_startpos_xs_ : Lexing.position) (_endpos_xs_ : Lexing.position) (_startofs_xs_ : int) (_endofs_xs_ : int) (_loc_xs_ : Lexing.position * Lexing.position) (
+# 218 "<standard.mly>"
+  x
+# 205 "lib/parser__mock.ml.mock"
+   : 'tv_exec_stmt) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : ('tv_list_exec_stmt_) ->
+    
+# 219 "<standard.mly>"
+    ( x :: xs )
+# 210 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : ('tv_list_exec_stmt_) ->
+    
+# 216 "<standard.mly>"
+    ( [] )
+# 216 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 218 "<standard.mly>"
+         xs
+# 221 "lib/parser__mock.ml.mock"
+   : 'tv_list_bare_ref_) (_startpos_xs_ : Lexing.position) (_endpos_xs_ : Lexing.position) (_startofs_xs_ : int) (_endofs_xs_ : int) (_loc_xs_ : Lexing.position * Lexing.position) (
+# 218 "<standard.mly>"
+  x
+# 225 "lib/parser__mock.ml.mock"
+   : 'tv_bare_ref) (_startpos_x_ : Lexing.position) (_endpos_x_ : Lexing.position) (_startofs_x_ : int) (_endofs_x_ : int) (_loc_x_ : Lexing.position * Lexing.position) : ('tv_list_bare_ref_) ->
+    
+# 219 "<standard.mly>"
+    ( x :: xs )
+# 230 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : ('tv_list_bare_ref_) ->
+    
+# 216 "<standard.mly>"
+    ( [] )
+# 236 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 220 "lib/parser.mly"
+           n
+# 241 "lib/parser__mock.ml.mock"
+   : 'tv_signed_int) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) (
+# 220 "lib/parser.mly"
+   _1
+# 245 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_step_clause) ->
+    
+# 220 "lib/parser.mly"
+                                                 ( n )
+# 250 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 151 "lib/parser.mly"
+           n
+# 255 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 259 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) (
+# 151 "lib/parser.mly"
+   _1
+# 263 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_signed_int) ->
+    
+# 151 "lib/parser.mly"
+                                                 ( n )
+# 268 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 150 "lib/parser.mly"
+           n
+# 273 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 277 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) (
+# 150 "lib/parser.mly"
+   _1
+# 281 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_signed_int) ->
+    
+# 150 "lib/parser.mly"
+                                                 ( -n )
+# 286 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 149 "lib/parser.mly"
+    n
+# 291 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 295 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) : ('tv_signed_int) ->
+    
+# 149 "lib/parser.mly"
+                                                 ( n )
+# 300 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 73 "lib/parser.mly"
+                           privs
+# 305 "lib/parser__mock.ml.mock"
+   : 'tv_private_section) (_startpos_privs_ : Lexing.position) (_endpos_privs_ : Lexing.position) (_startofs_privs_ : int) (_endofs_privs_ : int) (_loc_privs_ : Lexing.position * Lexing.position) (
+# 73 "lib/parser.mly"
+    pubs
+# 309 "lib/parser__mock.ml.mock"
+   : 'tv_public_section) (_startpos_pubs_ : Lexing.position) (_endpos_pubs_ : Lexing.position) (_startofs_pubs_ : int) (_endofs_pubs_ : int) (_loc_pubs_ : Lexing.position * Lexing.position) : ('tv_signature) ->
+    
+# 74 "lib/parser.mly"
+      ( { publics = pubs; privates = privs } )
+# 314 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 99 "lib/parser.mly"
+               _2
+# 319 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 99 "lib/parser.mly"
+    n
+# 323 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 327 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) : ('tv_rl_term) ->
+    
+# 99 "lib/parser.mly"
+                                                 ( List.init n (fun _ -> Bit) )
+# 332 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 98 "lib/parser.mly"
+               _2
+# 337 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 98 "lib/parser.mly"
+    n
+# 341 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 345 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) : ('tv_rl_term) ->
+    
+# 98 "lib/parser.mly"
+                                                 ( List.init n (fun _ -> Qubit) )
+# 350 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 93 "lib/parser.mly"
+                               _4
+# 355 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 93 "lib/parser.mly"
+                        _3
+# 359 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 93 "lib/parser.mly"
+                    _2
+# 363 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 93 "lib/parser.mly"
+    name
+# 367 "lib/parser__mock.ml.mock"
+   : 
+# 28 "lib/parser.mly"
+       (string)
+# 371 "lib/parser__mock.ml.mock"
+  ) (_startpos_name_ : Lexing.position) (_endpos_name_ : Lexing.position) (_startofs_name_ : int) (_endofs_name_ : int) (_loc_name_ : Lexing.position * Lexing.position) : ('tv_reg_decl) ->
+    
+# 94 "lib/parser.mly"
+      ( make_reg name Variadic None
+          { line = _startpos.pos_lnum } )
+# 377 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 89 "lib/parser.mly"
+                                                        _4
+# 382 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 89 "lib/parser.mly"
+                         terms
+# 386 "lib/parser__mock.ml.mock"
+   : 'tv_nonempty_list_rl_term_) (_startpos_terms_ : Lexing.position) (_endpos_terms_ : Lexing.position) (_startofs_terms_ : int) (_endofs_terms_ : int) (_loc_terms_ : Lexing.position * Lexing.position) (
+# 89 "lib/parser.mly"
+                    _2
+# 390 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 89 "lib/parser.mly"
+    name
+# 394 "lib/parser__mock.ml.mock"
+   : 
+# 28 "lib/parser.mly"
+       (string)
+# 398 "lib/parser__mock.ml.mock"
+  ) (_startpos_name_ : Lexing.position) (_endpos_name_ : Lexing.position) (_startofs_name_ : int) (_endofs_name_ : int) (_loc_name_ : Lexing.position * Lexing.position) : ('tv_reg_decl) ->
+    
+# 90 "lib/parser.mly"
+      ( let bits = List.concat terms in
+        make_reg name (Fixed (List.length bits)) (Some bits)
+          { line = _startpos.pos_lnum } )
+# 405 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 85 "lib/parser.mly"
+                                    _4
+# 410 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 85 "lib/parser.mly"
+                         n
+# 414 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 418 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) (
+# 85 "lib/parser.mly"
+                    _2
+# 422 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 85 "lib/parser.mly"
+    name
+# 426 "lib/parser__mock.ml.mock"
+   : 
+# 28 "lib/parser.mly"
+       (string)
+# 430 "lib/parser__mock.ml.mock"
+  ) (_startpos_name_ : Lexing.position) (_endpos_name_ : Lexing.position) (_startofs_name_ : int) (_endofs_name_ : int) (_loc_name_ : Lexing.position * Lexing.position) : ('tv_reg_decl) ->
+    
+# 86 "lib/parser.mly"
+      ( make_reg name (Fixed n)
+          (Some (List.init n (fun _ -> Qubit)))
+          { line = _startpos.pos_lnum } )
+# 437 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 78 "lib/parser.mly"
+             rs
+# 442 "lib/parser__mock.ml.mock"
+   : 'tv_list_reg_decl_) (_startpos_rs_ : Lexing.position) (_endpos_rs_ : Lexing.position) (_startofs_rs_ : int) (_endofs_rs_ : int) (_loc_rs_ : Lexing.position * Lexing.position) (
+# 78 "lib/parser.mly"
+   _1
+# 446 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_public_section) ->
+    
+# 78 "lib/parser.mly"
+                                                 ( rs )
+# 451 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : ('tv_public_section) ->
+    
+# 77 "lib/parser.mly"
+                                                 ( [] )
+# 457 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 42 "lib/parser.mly"
+                                             _3
+# 462 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 42 "lib/parser.mly"
+                        exec
+# 466 "lib/parser__mock.ml.mock"
+   : 'tv_execute_block) (_startpos_exec_ : Lexing.position) (_endpos_exec_ : Lexing.position) (_startofs_exec_ : int) (_endofs_exec_ : int) (_loc_exec_ : Lexing.position * Lexing.position) (
+# 42 "lib/parser.mly"
+    frags
+# 470 "lib/parser__mock.ml.mock"
+   : 'tv_list_frag_) (_startpos_frags_ : Lexing.position) (_endpos_frags_ : Lexing.position) (_startofs_frags_ : int) (_endofs_frags_ : int) (_loc_frags_ : Lexing.position * Lexing.position) : (
+# 33 "lib/parser.mly"
+       (Ast.program)
+# 474 "lib/parser__mock.ml.mock"
+  ) ->
+    (
+# 43 "lib/parser.mly"
+      (
+        {
+          frag_library = frags;
+          execution = exec;
+          prog_loc = { line = _startpos.pos_lnum };
+        }
+      )
+# 485 "lib/parser__mock.ml.mock"
+     : 'tv_program) in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 82 "lib/parser.mly"
+             rs
+# 490 "lib/parser__mock.ml.mock"
+   : 'tv_list_reg_decl_) (_startpos_rs_ : Lexing.position) (_endpos_rs_ : Lexing.position) (_startofs_rs_ : int) (_endofs_rs_ : int) (_loc_rs_ : Lexing.position * Lexing.position) (
+# 82 "lib/parser.mly"
+   _1
+# 494 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_private_section) ->
+    
+# 82 "lib/parser.mly"
+                                                 ( rs )
+# 499 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) : ('tv_private_section) ->
+    
+# 81 "lib/parser.mly"
+                                                 ( [] )
+# 505 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 216 "lib/parser.mly"
+                                         s
+# 510 "lib/parser__mock.ml.mock"
+   : 'tv_step_clause) (_startpos_s_ : Lexing.position) (_endpos_s_ : Lexing.position) (_startofs_s_ : int) (_endofs_s_ : int) (_loc_s_ : Lexing.position * Lexing.position) (
+# 216 "lib/parser.mly"
+                          p2
+# 514 "lib/parser__mock.ml.mock"
+   : 'tv_position) (_startpos_p2_ : Lexing.position) (_endpos_p2_ : Lexing.position) (_startofs_p2_ : int) (_endofs_p2_ : int) (_loc_p2_ : Lexing.position * Lexing.position) (
+# 216 "lib/parser.mly"
+                  _2
+# 518 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 216 "lib/parser.mly"
+    p1
+# 522 "lib/parser__mock.ml.mock"
+   : 'tv_position) (_startpos_p1_ : Lexing.position) (_endpos_p1_ : Lexing.position) (_startofs_p1_ : int) (_endofs_p1_ : int) (_loc_p1_ : Lexing.position * Lexing.position) : ('tv_position_slice) ->
+    
+# 217 "lib/parser.mly"
+      ( { slice_start = Some p1; slice_stop = Some p2; slice_step = Some s } )
+# 527 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 214 "lib/parser.mly"
+                         s
+# 532 "lib/parser__mock.ml.mock"
+   : 'tv_step_clause) (_startpos_s_ : Lexing.position) (_endpos_s_ : Lexing.position) (_startofs_s_ : int) (_endofs_s_ : int) (_loc_s_ : Lexing.position * Lexing.position) (
+# 214 "lib/parser.mly"
+           p
+# 536 "lib/parser__mock.ml.mock"
+   : 'tv_position) (_startpos_p_ : Lexing.position) (_endpos_p_ : Lexing.position) (_startofs_p_ : int) (_endofs_p_ : int) (_loc_p_ : Lexing.position * Lexing.position) (
+# 214 "lib/parser.mly"
+   _1
+# 540 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_position_slice) ->
+    
+# 215 "lib/parser.mly"
+      ( { slice_start = None;    slice_stop = Some p;  slice_step = Some s } )
+# 545 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 212 "lib/parser.mly"
+                         s
+# 550 "lib/parser__mock.ml.mock"
+   : 'tv_step_clause) (_startpos_s_ : Lexing.position) (_endpos_s_ : Lexing.position) (_startofs_s_ : int) (_endofs_s_ : int) (_loc_s_ : Lexing.position * Lexing.position) (
+# 212 "lib/parser.mly"
+                 _2
+# 554 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 212 "lib/parser.mly"
+    p
+# 558 "lib/parser__mock.ml.mock"
+   : 'tv_position) (_startpos_p_ : Lexing.position) (_endpos_p_ : Lexing.position) (_startofs_p_ : int) (_endofs_p_ : int) (_loc_p_ : Lexing.position * Lexing.position) : ('tv_position_slice) ->
+    
+# 213 "lib/parser.mly"
+      ( { slice_start = Some p;  slice_stop = None;    slice_step = Some s } )
+# 563 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 210 "lib/parser.mly"
+           s
+# 568 "lib/parser__mock.ml.mock"
+   : 'tv_step_clause) (_startpos_s_ : Lexing.position) (_endpos_s_ : Lexing.position) (_startofs_s_ : int) (_endofs_s_ : int) (_loc_s_ : Lexing.position * Lexing.position) (
+# 210 "lib/parser.mly"
+   _1
+# 572 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_position_slice) ->
+    
+# 211 "lib/parser.mly"
+      ( { slice_start = None;    slice_stop = None;    slice_step = Some s } )
+# 577 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 208 "lib/parser.mly"
+                          p2
+# 582 "lib/parser__mock.ml.mock"
+   : 'tv_position) (_startpos_p2_ : Lexing.position) (_endpos_p2_ : Lexing.position) (_startofs_p2_ : int) (_endofs_p2_ : int) (_loc_p2_ : Lexing.position * Lexing.position) (
+# 208 "lib/parser.mly"
+                  _2
+# 586 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 208 "lib/parser.mly"
+    p1
+# 590 "lib/parser__mock.ml.mock"
+   : 'tv_position) (_startpos_p1_ : Lexing.position) (_endpos_p1_ : Lexing.position) (_startofs_p1_ : int) (_endofs_p1_ : int) (_loc_p1_ : Lexing.position * Lexing.position) : ('tv_position_slice) ->
+    
+# 209 "lib/parser.mly"
+      ( { slice_start = Some p1; slice_stop = Some p2; slice_step = None  } )
+# 595 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 206 "lib/parser.mly"
+           p
+# 600 "lib/parser__mock.ml.mock"
+   : 'tv_position) (_startpos_p_ : Lexing.position) (_endpos_p_ : Lexing.position) (_startofs_p_ : int) (_endofs_p_ : int) (_loc_p_ : Lexing.position * Lexing.position) (
+# 206 "lib/parser.mly"
+   _1
+# 604 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_position_slice) ->
+    
+# 207 "lib/parser.mly"
+      ( { slice_start = None;    slice_stop = Some p;  slice_step = None  } )
+# 609 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 204 "lib/parser.mly"
+                 _2
+# 614 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 204 "lib/parser.mly"
+    p
+# 618 "lib/parser__mock.ml.mock"
+   : 'tv_position) (_startpos_p_ : Lexing.position) (_endpos_p_ : Lexing.position) (_startofs_p_ : int) (_endofs_p_ : int) (_loc_p_ : Lexing.position * Lexing.position) : ('tv_position_slice) ->
+    
+# 205 "lib/parser.mly"
+      ( { slice_start = Some p;  slice_stop = None;    slice_step = None  } )
+# 623 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 202 "lib/parser.mly"
+   _1
+# 628 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_position_slice) ->
+    
+# 203 "lib/parser.mly"
+      ( { slice_start = None;    slice_stop = None;    slice_step = None  } )
+# 633 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 188 "lib/parser.mly"
+    p
+# 638 "lib/parser__mock.ml.mock"
+   : 'tv_pos_expr) (_startpos_p_ : Lexing.position) (_endpos_p_ : Lexing.position) (_startofs_p_ : int) (_endofs_p_ : int) (_loc_p_ : Lexing.position * Lexing.position) : ('tv_position) ->
+    
+# 188 "lib/parser.mly"
+                                                 ( PosExpr p )
+# 643 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 187 "lib/parser.mly"
+    n
+# 648 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 652 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) : ('tv_position) ->
+    
+# 187 "lib/parser.mly"
+                                                 ( PosNumber n )
+# 657 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 198 "lib/parser.mly"
+                   n
+# 662 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 666 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) (
+# 198 "lib/parser.mly"
+           _2
+# 670 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 198 "lib/parser.mly"
+   _1
+# 674 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_pos_expr) ->
+    
+# 198 "lib/parser.mly"
+                                                 ( AnchorMinus n )
+# 679 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 197 "lib/parser.mly"
+   _1
+# 684 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_pos_expr) ->
+    
+# 197 "lib/parser.mly"
+                                                 ( Anchor )
+# 689 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 196 "lib/parser.mly"
+                       n
+# 694 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 698 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) (
+# 196 "lib/parser.mly"
+               _3
+# 702 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 196 "lib/parser.mly"
+          _2
+# 706 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 196 "lib/parser.mly"
+   _1
+# 710 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_pos_expr) ->
+    
+# 196 "lib/parser.mly"
+                                                 ( MinusAmpMinus n )
+# 715 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 195 "lib/parser.mly"
+                       n
+# 720 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 724 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) (
+# 195 "lib/parser.mly"
+               _3
+# 728 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 195 "lib/parser.mly"
+          _2
+# 732 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 195 "lib/parser.mly"
+   _1
+# 736 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_pos_expr) ->
+    
+# 195 "lib/parser.mly"
+                                                 ( MinusAmpPlus n )
+# 741 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 194 "lib/parser.mly"
+                n
+# 746 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 750 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) (
+# 194 "lib/parser.mly"
+        _2
+# 754 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 194 "lib/parser.mly"
+   _1
+# 758 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_pos_expr) ->
+    
+# 194 "lib/parser.mly"
+                                                 ( AmpMinus n )
+# 763 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 193 "lib/parser.mly"
+                n
+# 768 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 772 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) (
+# 193 "lib/parser.mly"
+        _2
+# 776 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 193 "lib/parser.mly"
+   _1
+# 780 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_pos_expr) ->
+    
+# 193 "lib/parser.mly"
+                                                 ( AmpPlus n )
+# 785 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 192 "lib/parser.mly"
+          _2
+# 790 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 192 "lib/parser.mly"
+   _1
+# 794 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_pos_expr) ->
+    
+# 192 "lib/parser.mly"
+                                                 ( MinusAmp )
+# 799 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 191 "lib/parser.mly"
+   _1
+# 804 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_pos_expr) ->
+    
+# 191 "lib/parser.mly"
+                                                 ( Amp )
+# 809 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 183 "lib/parser.mly"
+                                                _4
+# 814 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 183 "lib/parser.mly"
+                             s
+# 818 "lib/parser__mock.ml.mock"
+   : 'tv_position_slice) (_startpos_s_ : Lexing.position) (_endpos_s_ : Lexing.position) (_startofs_s_ : int) (_endofs_s_ : int) (_loc_s_ : Lexing.position * Lexing.position) (
+# 183 "lib/parser.mly"
+                    _2
+# 822 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 183 "lib/parser.mly"
+    name
+# 826 "lib/parser__mock.ml.mock"
+   : 
+# 28 "lib/parser.mly"
+       (string)
+# 830 "lib/parser__mock.ml.mock"
+  ) (_startpos_name_ : Lexing.position) (_endpos_name_ : Lexing.position) (_startofs_name_ : int) (_endofs_name_ : int) (_loc_name_ : Lexing.position * Lexing.position) : ('tv_named_ref) ->
+    
+# 184 "lib/parser.mly"
+      ( NamedSlice (name, s) )
+# 835 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 181 "lib/parser.mly"
+                                          _4
+# 840 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 181 "lib/parser.mly"
+                             p
+# 844 "lib/parser__mock.ml.mock"
+   : 'tv_position) (_startpos_p_ : Lexing.position) (_endpos_p_ : Lexing.position) (_startofs_p_ : int) (_endofs_p_ : int) (_loc_p_ : Lexing.position * Lexing.position) (
+# 181 "lib/parser.mly"
+                    _2
+# 848 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 181 "lib/parser.mly"
+    name
+# 852 "lib/parser__mock.ml.mock"
+   : 
+# 28 "lib/parser.mly"
+       (string)
+# 856 "lib/parser__mock.ml.mock"
+  ) (_startpos_name_ : Lexing.position) (_endpos_name_ : Lexing.position) (_startofs_name_ : int) (_endofs_name_ : int) (_loc_name_ : Lexing.position * Lexing.position) : ('tv_named_ref) ->
+    
+# 182 "lib/parser.mly"
+      ( NamedIndex (name, p) )
+# 861 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 179 "lib/parser.mly"
+    name
+# 866 "lib/parser__mock.ml.mock"
+   : 
+# 28 "lib/parser.mly"
+       (string)
+# 870 "lib/parser__mock.ml.mock"
+  ) (_startpos_name_ : Lexing.position) (_endpos_name_ : Lexing.position) (_startofs_name_ : int) (_endofs_name_ : int) (_loc_name_ : Lexing.position * Lexing.position) : ('tv_named_ref) ->
+    
+# 180 "lib/parser.mly"
+      ( NamedRef name )
+# 875 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 156 "lib/parser.mly"
+                              dst
+# 880 "lib/parser__mock.ml.mock"
+   : 'tv_named_ref) (_startpos_dst_ : Lexing.position) (_endpos_dst_ : Lexing.position) (_startofs_dst_ : int) (_endofs_dst_ : int) (_loc_dst_ : Lexing.position * Lexing.position) (
+# 156 "lib/parser.mly"
+             src
+# 884 "lib/parser__mock.ml.mock"
+   : 'tv_named_ref) (_startpos_src_ : Lexing.position) (_endpos_src_ : Lexing.position) (_startofs_src_ : int) (_endofs_src_ : int) (_loc_src_ : Lexing.position * Lexing.position) (
+# 156 "lib/parser.mly"
+   _1
+# 888 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_measure_stmt) ->
+    
+# 157 "lib/parser.mly"
+      (
+        MeasureOperation
+          { measure_source = src; measure_destination = dst }
+      )
+# 896 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 255 "lib/parser.mly"
+                                     s
+# 901 "lib/parser__mock.ml.mock"
+   : 'tv_step_clause) (_startpos_s_ : Lexing.position) (_endpos_s_ : Lexing.position) (_startofs_s_ : int) (_endofs_s_ : int) (_loc_s_ : Lexing.position * Lexing.position) (
+# 255 "lib/parser.mly"
+                        n2
+# 905 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 909 "lib/parser__mock.ml.mock"
+  ) (_startpos_n2_ : Lexing.position) (_endpos_n2_ : Lexing.position) (_startofs_n2_ : int) (_endofs_n2_ : int) (_loc_n2_ : Lexing.position * Lexing.position) (
+# 255 "lib/parser.mly"
+                _2
+# 913 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 255 "lib/parser.mly"
+    n1
+# 917 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 921 "lib/parser__mock.ml.mock"
+  ) (_startpos_n1_ : Lexing.position) (_endpos_n1_ : Lexing.position) (_startofs_n1_ : int) (_endofs_n1_ : int) (_loc_n1_ : Lexing.position * Lexing.position) : ('tv_int_slice) ->
+    
+# 256 "lib/parser.mly"
+      ( { slice_start = Some n1;  slice_stop = Some n2;  slice_step = Some s } )
+# 926 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 253 "lib/parser.mly"
+                       s
+# 931 "lib/parser__mock.ml.mock"
+   : 'tv_step_clause) (_startpos_s_ : Lexing.position) (_endpos_s_ : Lexing.position) (_startofs_s_ : int) (_endofs_s_ : int) (_loc_s_ : Lexing.position * Lexing.position) (
+# 253 "lib/parser.mly"
+           n
+# 935 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 939 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) (
+# 253 "lib/parser.mly"
+   _1
+# 943 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_int_slice) ->
+    
+# 254 "lib/parser.mly"
+      ( { slice_start = None;     slice_stop = Some n;   slice_step = Some s } )
+# 948 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 251 "lib/parser.mly"
+                       s
+# 953 "lib/parser__mock.ml.mock"
+   : 'tv_step_clause) (_startpos_s_ : Lexing.position) (_endpos_s_ : Lexing.position) (_startofs_s_ : int) (_endofs_s_ : int) (_loc_s_ : Lexing.position * Lexing.position) (
+# 251 "lib/parser.mly"
+               _2
+# 957 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 251 "lib/parser.mly"
+    n
+# 961 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 965 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) : ('tv_int_slice) ->
+    
+# 252 "lib/parser.mly"
+      ( { slice_start = Some n;   slice_stop = None;     slice_step = Some s } )
+# 970 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 249 "lib/parser.mly"
+           s
+# 975 "lib/parser__mock.ml.mock"
+   : 'tv_step_clause) (_startpos_s_ : Lexing.position) (_endpos_s_ : Lexing.position) (_startofs_s_ : int) (_endofs_s_ : int) (_loc_s_ : Lexing.position * Lexing.position) (
+# 249 "lib/parser.mly"
+   _1
+# 979 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_int_slice) ->
+    
+# 250 "lib/parser.mly"
+      ( { slice_start = None;     slice_stop = None;     slice_step = Some s } )
+# 984 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 247 "lib/parser.mly"
+                        n2
+# 989 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 993 "lib/parser__mock.ml.mock"
+  ) (_startpos_n2_ : Lexing.position) (_endpos_n2_ : Lexing.position) (_startofs_n2_ : int) (_endofs_n2_ : int) (_loc_n2_ : Lexing.position * Lexing.position) (
+# 247 "lib/parser.mly"
+                _2
+# 997 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 247 "lib/parser.mly"
+    n1
+# 1001 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 1005 "lib/parser__mock.ml.mock"
+  ) (_startpos_n1_ : Lexing.position) (_endpos_n1_ : Lexing.position) (_startofs_n1_ : int) (_endofs_n1_ : int) (_loc_n1_ : Lexing.position * Lexing.position) : ('tv_int_slice) ->
+    
+# 248 "lib/parser.mly"
+      ( { slice_start = Some n1;  slice_stop = Some n2;  slice_step = None  } )
+# 1010 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 245 "lib/parser.mly"
+           n
+# 1015 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 1019 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) (
+# 245 "lib/parser.mly"
+   _1
+# 1023 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_int_slice) ->
+    
+# 246 "lib/parser.mly"
+      ( { slice_start = None;     slice_stop = Some n;   slice_step = None  } )
+# 1028 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 243 "lib/parser.mly"
+               _2
+# 1033 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 243 "lib/parser.mly"
+    n
+# 1037 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 1041 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) : ('tv_int_slice) ->
+    
+# 244 "lib/parser.mly"
+      ( { slice_start = Some n;   slice_stop = None;     slice_step = None  } )
+# 1046 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 241 "lib/parser.mly"
+   _1
+# 1051 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_int_slice) ->
+    
+# 242 "lib/parser.mly"
+      ( { slice_start = None;     slice_stop = None;     slice_step = None  } )
+# 1056 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 128 "lib/parser.mly"
+    g
+# 1061 "lib/parser__mock.ml.mock"
+   : 'tv_gate_app) (_startpos_g_ : Lexing.position) (_endpos_g_ : Lexing.position) (_startofs_g_ : int) (_endofs_g_ : int) (_loc_g_ : Lexing.position * Lexing.position) : ('tv_gate_stmt) ->
+    
+# 129 "lib/parser.mly"
+      ( g )
+# 1066 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 122 "lib/parser.mly"
+                                                  g
+# 1071 "lib/parser__mock.ml.mock"
+   : 'tv_gate_app) (_startpos_g_ : Lexing.position) (_endpos_g_ : Lexing.position) (_startofs_g_ : int) (_endofs_g_ : int) (_loc_g_ : Lexing.position * Lexing.position) (
+# 122 "lib/parser.mly"
+                ctrls
+# 1075 "lib/parser__mock.ml.mock"
+   : 'tv_nonempty_list_named_ref_) (_startpos_ctrls_ : Lexing.position) (_endpos_ctrls_ : Lexing.position) (_startofs_ctrls_ : int) (_endofs_ctrls_ : int) (_loc_ctrls_ : Lexing.position * Lexing.position) (
+# 122 "lib/parser.mly"
+   _1
+# 1079 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_gate_stmt) ->
+    
+# 123 "lib/parser.mly"
+      (
+        { g with
+          controls = List.map (fun n -> QuantumControl n) ctrls;
+        }
+      )
+# 1088 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 132 "lib/parser.mly"
+                                         targets
+# 1093 "lib/parser__mock.ml.mock"
+   : 'tv_nonempty_list_named_ref_) (_startpos_targets_ : Lexing.position) (_endpos_targets_ : Lexing.position) (_startofs_targets_ : int) (_endofs_targets_ : int) (_loc_targets_ : Lexing.position * Lexing.position) (
+# 132 "lib/parser.mly"
+                                    _4
+# 1097 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 132 "lib/parser.mly"
+                     a
+# 1101 "lib/parser__mock.ml.mock"
+   : 'tv_signed_int) (_startpos_a_ : Lexing.position) (_endpos_a_ : Lexing.position) (_startofs_a_ : int) (_endofs_a_ : int) (_loc_a_ : Lexing.position * Lexing.position) (
+# 132 "lib/parser.mly"
+                _2
+# 1105 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__2_ : Lexing.position) (_endpos__2_ : Lexing.position) (_startofs__2_ : int) (_endofs__2_ : int) (_loc__2_ : Lexing.position * Lexing.position) (
+# 132 "lib/parser.mly"
+    g
+# 1109 "lib/parser__mock.ml.mock"
+   : 
+# 26 "lib/parser.mly"
+       (string)
+# 1113 "lib/parser__mock.ml.mock"
+  ) (_startpos_g_ : Lexing.position) (_endpos_g_ : Lexing.position) (_startofs_g_ : int) (_endofs_g_ : int) (_loc_g_ : Lexing.position * Lexing.position) : ('tv_gate_app) ->
+    
+# 133 "lib/parser.mly"
+      (
+        let axis = match g with
+          | "X" -> X
+          | "Y" -> Y
+          | "Z" -> Z
+          | _   -> failwith ("unknown gate axis: " ^ g)
+        in
+        {
+          axis;
+          angle = a;
+          controls = [];
+          gate_targets = targets;
+        }
+      )
+# 1131 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 117 "lib/parser.mly"
+    m
+# 1136 "lib/parser__mock.ml.mock"
+   : 'tv_measure_stmt) (_startpos_m_ : Lexing.position) (_endpos_m_ : Lexing.position) (_startofs_m_ : int) (_endofs_m_ : int) (_loc_m_ : Lexing.position * Lexing.position) : ('tv_frag_stmt_desc) ->
+    
+# 117 "lib/parser.mly"
+                                                 ( m )
+# 1141 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 116 "lib/parser.mly"
+    c
+# 1146 "lib/parser__mock.ml.mock"
+   : 'tv_frag_call) (_startpos_c_ : Lexing.position) (_endpos_c_ : Lexing.position) (_startofs_c_ : int) (_endofs_c_ : int) (_loc_c_ : Lexing.position * Lexing.position) : ('tv_frag_stmt_desc) ->
+    
+# 116 "lib/parser.mly"
+                                                 ( FragOperation c )
+# 1151 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 115 "lib/parser.mly"
+    g
+# 1156 "lib/parser__mock.ml.mock"
+   : 'tv_gate_stmt) (_startpos_g_ : Lexing.position) (_endpos_g_ : Lexing.position) (_startofs_g_ : int) (_endofs_g_ : int) (_loc_g_ : Lexing.position * Lexing.position) : ('tv_frag_stmt_desc) ->
+    
+# 115 "lib/parser.mly"
+                                                 ( GateOperation g )
+# 1161 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 106 "lib/parser.mly"
+    desc
+# 1166 "lib/parser__mock.ml.mock"
+   : 'tv_frag_stmt_desc) (_startpos_desc_ : Lexing.position) (_endpos_desc_ : Lexing.position) (_startofs_desc_ : int) (_endofs_desc_ : int) (_loc_desc_ : Lexing.position * Lexing.position) : ('tv_frag_stmt) ->
+    
+# 107 "lib/parser.mly"
+      (
+        {
+          frag_stmt_desc = desc;
+          frag_stmt_loc = { line = _startpos.pos_lnum };
+        }
+      )
+# 1176 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 165 "lib/parser.mly"
+                     args
+# 1181 "lib/parser__mock.ml.mock"
+   : 'tv_list_named_ref_) (_startpos_args_ : Lexing.position) (_endpos_args_ : Lexing.position) (_startofs_args_ : int) (_endofs_args_ : int) (_loc_args_ : Lexing.position * Lexing.position) (
+# 165 "lib/parser.mly"
+    name
+# 1185 "lib/parser__mock.ml.mock"
+   : 
+# 27 "lib/parser.mly"
+       (string)
+# 1189 "lib/parser__mock.ml.mock"
+  ) (_startpos_name_ : Lexing.position) (_endpos_name_ : Lexing.position) (_startofs_name_ : int) (_endofs_name_ : int) (_loc_name_ : Lexing.position * Lexing.position) : ('tv_frag_call) ->
+    
+# 166 "lib/parser.mly"
+      (
+        {
+          frag_name = name;
+          frag_args = args;
+          frag_operation_loc = { line = _startpos.pos_lnum };
+        }
+      )
+# 1200 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 60 "lib/parser.mly"
+                                 _6
+# 1205 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__6_ : Lexing.position) (_endpos__6_ : Lexing.position) (_startofs__6_ : int) (_endofs__6_ : int) (_loc__6_ : Lexing.position * Lexing.position) (
+# 60 "lib/parser.mly"
+          body
+# 1209 "lib/parser__mock.ml.mock"
+   : 'tv_list_frag_stmt_) (_startpos_body_ : Lexing.position) (_endpos_body_ : Lexing.position) (_startofs_body_ : int) (_endofs_body_ : int) (_loc_body_ : Lexing.position * Lexing.position) (
+# 59 "lib/parser.mly"
+                                         _4
+# 1214 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__4_ : Lexing.position) (_endpos__4_ : Lexing.position) (_startofs__4_ : int) (_endofs__4_ : int) (_loc__4_ : Lexing.position * Lexing.position) (
+# 59 "lib/parser.mly"
+                          sg
+# 1218 "lib/parser__mock.ml.mock"
+   : 'tv_signature) (_startpos_sg_ : Lexing.position) (_endpos_sg_ : Lexing.position) (_startofs_sg_ : int) (_endofs_sg_ : int) (_loc_sg_ : Lexing.position * Lexing.position) (
+# 59 "lib/parser.mly"
+         name
+# 1222 "lib/parser__mock.ml.mock"
+   : 
+# 27 "lib/parser.mly"
+       (string)
+# 1226 "lib/parser__mock.ml.mock"
+  ) (_startpos_name_ : Lexing.position) (_endpos_name_ : Lexing.position) (_startofs_name_ : int) (_endofs_name_ : int) (_loc_name_ : Lexing.position * Lexing.position) (
+# 59 "lib/parser.mly"
+   _1
+# 1230 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_frag) ->
+    
+# 61 "lib/parser.mly"
+      (
+        {
+          frag_name = name;
+          frag_signature = sg;
+          frag_body = body;
+          frag_loc = { line = _startpos.pos_lnum };
+        }
+      )
+# 1242 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 52 "lib/parser.mly"
+                                     _3
+# 1247 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 52 "lib/parser.mly"
+             stmts
+# 1251 "lib/parser__mock.ml.mock"
+   : 'tv_list_exec_stmt_) (_startpos_stmts_ : Lexing.position) (_endpos_stmts_ : Lexing.position) (_startofs_stmts_ : int) (_endofs_stmts_ : int) (_loc_stmts_ : Lexing.position * Lexing.position) (
+# 52 "lib/parser.mly"
+   _1
+# 1255 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_execute_block) ->
+    
+# 52 "lib/parser.mly"
+                                                 ( stmts )
+# 1260 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 227 "lib/parser.mly"
+                     args
+# 1265 "lib/parser__mock.ml.mock"
+   : 'tv_list_bare_ref_) (_startpos_args_ : Lexing.position) (_endpos_args_ : Lexing.position) (_startofs_args_ : int) (_endofs_args_ : int) (_loc_args_ : Lexing.position * Lexing.position) (
+# 227 "lib/parser.mly"
+    name
+# 1269 "lib/parser__mock.ml.mock"
+   : 
+# 27 "lib/parser.mly"
+       (string)
+# 1273 "lib/parser__mock.ml.mock"
+  ) (_startpos_name_ : Lexing.position) (_endpos_name_ : Lexing.position) (_startofs_name_ : int) (_endofs_name_ : int) (_loc_name_ : Lexing.position * Lexing.position) : ('tv_exec_stmt) ->
+    
+# 228 "lib/parser.mly"
+      (
+        {
+          exec_stmt_desc = ExecCall (name, args);
+          exec_stmt_loc = { line = _startpos.pos_lnum };
+        }
+      )
+# 1283 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 237 "lib/parser.mly"
+                          _3
+# 1288 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 237 "lib/parser.mly"
+            s
+# 1292 "lib/parser__mock.ml.mock"
+   : 'tv_int_slice) (_startpos_s_ : Lexing.position) (_endpos_s_ : Lexing.position) (_startofs_s_ : int) (_endofs_s_ : int) (_loc_s_ : Lexing.position * Lexing.position) (
+# 237 "lib/parser.mly"
+   _1
+# 1296 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_bare_ref) ->
+    
+# 237 "lib/parser.mly"
+                                                 ( BareSlice s )
+# 1301 "lib/parser__mock.ml.mock"
+     in
+  let _ = fun (_startpos : Lexing.position) (_endpos : Lexing.position) (_endpos__0_ : Lexing.position) (_symbolstartpos : Lexing.position) (_startofs : int) (_endofs : int) (_endofs__0_ : int) (_symbolstartofs : int) (_sloc : Lexing.position * Lexing.position) (_loc : Lexing.position * Lexing.position) (
+# 236 "lib/parser.mly"
+                       _3
+# 1306 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__3_ : Lexing.position) (_endpos__3_ : Lexing.position) (_startofs__3_ : int) (_endofs__3_ : int) (_loc__3_ : Lexing.position * Lexing.position) (
+# 236 "lib/parser.mly"
+            n
+# 1310 "lib/parser__mock.ml.mock"
+   : 
+# 29 "lib/parser.mly"
+       (int)
+# 1314 "lib/parser__mock.ml.mock"
+  ) (_startpos_n_ : Lexing.position) (_endpos_n_ : Lexing.position) (_startofs_n_ : int) (_endofs_n_ : int) (_loc_n_ : Lexing.position * Lexing.position) (
+# 236 "lib/parser.mly"
+   _1
+# 1318 "lib/parser__mock.ml.mock"
+   : unit) (_startpos__1_ : Lexing.position) (_endpos__1_ : Lexing.position) (_startofs__1_ : int) (_endofs__1_ : int) (_loc__1_ : Lexing.position * Lexing.position) : ('tv_bare_ref) ->
+    
+# 236 "lib/parser.mly"
+                                                 ( BareIndex n )
+# 1323 "lib/parser__mock.ml.mock"
+     in
+  ((let rec diverge() = diverge() in diverge()) : 'tv_step_clause * 'tv_signed_int * 'tv_signature * 'tv_rl_term * 'tv_reg_decl * 'tv_public_section * 'tv_program * 'tv_private_section * 'tv_position_slice * 'tv_position * 'tv_pos_expr * 'tv_nonempty_list_rl_term_ * 'tv_nonempty_list_named_ref_ * 'tv_named_ref * 'tv_measure_stmt * 'tv_list_reg_decl_ * 'tv_list_named_ref_ * 'tv_list_frag_stmt_ * 'tv_list_frag_ * 'tv_list_exec_stmt_ * 'tv_list_bare_ref_ * 'tv_int_slice * 'tv_gate_stmt * 'tv_gate_app * 'tv_frag_stmt_desc * 'tv_frag_stmt * 'tv_frag_call * 'tv_frag * 'tv_execute_block * 'tv_exec_stmt * 'tv_bare_ref)
+
+and menhir_end_marker =
+  0

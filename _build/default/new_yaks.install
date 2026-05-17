@@ -1,0 +1,8 @@
+lib: [
+  "_build/install/default/lib/new_yaks/META"
+  "_build/install/default/lib/new_yaks/dune-package"
+  "_build/install/default/lib/new_yaks/opam"
+]
+bin: [
+  "_build/install/default/bin/new_yaks"
+]

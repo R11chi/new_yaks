@@ -1,0 +1,4 @@
+(executable
+ (public_name new_yaks)
+ (name main)
+ (libraries new_yaks sedlex menhirLib))

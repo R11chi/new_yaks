@@ -1,0 +1,4 @@
+(lang dune 3.22)
+(name new_yaks)
+(sections (lib .) (bin ../../bin))
+(files (lib (META dune-package opam)) (bin (new_yaks)))

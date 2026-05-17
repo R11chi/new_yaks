@@ -1,0 +1,68 @@
+type token =
+    UPPER_ID of string
+  | TILDE
+  | STAR
+  | RBRACK
+  | QUBIT_TAG
+  | PUBLIC
+  | PRIVATE
+  | PLUS
+  | NUMBER of int
+  | MINUS
+  | MEASURE
+  | MAP
+  | LT
+  | LOWER_ID of string
+  | LBRACK
+  | HALT
+  | GT
+  | GATE_ID of string
+  | EXECUTE
+  | EOF
+  | END
+  | DOLLAR
+  | DEF
+  | DEALLOCATE
+  | CONTROLLED
+  | COLON
+  | BODY
+  | BIT_TAG
+  | AMP
+  | ALLOCATE
+  | ADJOINT
+val make_reg :
+  string ->
+  Ast.reg_width -> Ast.bit_type list option -> Ast.location -> Ast.register
+val menhir_begin_marker : int
+val xv_step_clause : int
+val xv_signed_int : int
+val xv_signature : Ast.signature
+val xv_rl_term : Ast.bit_type list
+val xv_reg_decl : Ast.register
+val xv_public_section : Ast.register list
+val xv_program : Ast.program
+val xv_private_section : Ast.register list
+val xv_position_slice : Ast.position Ast.slice
+val xv_position : Ast.position
+val xv_pos_expr : Ast.pos_expr
+val xv_nonempty_list_rl_term_ : Ast.bit_type list list
+val xv_nonempty_list_named_ref_ : Ast.named_ref list
+val xv_named_ref : Ast.named_ref
+val xv_measure_stmt : Ast.frag_stmt_desc
+val xv_list_reg_decl_ : Ast.register list
+val xv_list_named_ref_ : Ast.named_ref list
+val xv_list_frag_stmt_ : Ast.frag_stmt list
+val xv_list_frag_ : Ast.frag list
+val xv_list_exec_stmt_ : Ast.exec_block
+val xv_list_bare_ref_ : Ast.bare_ref list
+val xv_int_slice : int Ast.slice
+val xv_gate_stmt : Ast.gate
+val xv_gate_app : Ast.gate
+val xv_frag_stmt_desc : Ast.frag_stmt_desc
+val xv_frag_stmt : Ast.frag_stmt
+val xv_frag_call : Ast.frag_operation
+val xv_frag : Ast.frag
+val xv_execute_block : Ast.exec_block
+val xv_exec_stmt : Ast.exec_stmt
+val xv_bare_ref : Ast.bare_ref
+val menhir_end_marker : int

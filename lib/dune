@@ -1,0 +1,8 @@
+(library
+ (name new_yaks)
+ (libraries sedlex menhirLib ppx_deriving.runtime)
+ (preprocess (pps sedlex.ppx ppx_deriving.show ppx_deriving.eq)))
+
+(menhir
+ (modules parser)
+ (flags --table))
